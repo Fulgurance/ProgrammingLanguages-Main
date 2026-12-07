@@ -22,7 +22,6 @@ class Target < ISM::Software
         extended = true
         locked-deps = true
         tools = ["cargo", "rustdoc"]
-        vendor = true
 
         [install]
         prefix = "/usr"
