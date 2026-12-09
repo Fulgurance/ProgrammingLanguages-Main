@@ -46,8 +46,6 @@ class Target < ISM::Software
             pathappend /usr/lib/python#{majorVersion}.#{minorVersion}/site-packages PYTHONPATH
             CODE
             fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/python.sh",pythonData)
-        else
-            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python#{majorVersion}")
         end
     end
 
