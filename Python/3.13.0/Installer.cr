@@ -31,24 +31,19 @@ class Target < ISM::Software
         makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} altinstall",
                     path:       buildDirectoryPath)
 
-        if !option("Pass1")
-            if isGreatestVersion
-                makeLink(   target: "python#{majorVersion}",
-                            path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python",
-                            type:   :symbolicLinkByOverwrite)
-
-            else
-                deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python#{majorVersion}")
-            end
-        end
-
         if isGreatestVersion
+            makeLink(   target: "python#{majorVersion}",
+                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python",
+                        type:   :symbolicLinkByOverwrite)
+
             makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d")
 
             pythonData = <<-CODE
             pathappend /usr/lib/python#{majorVersion}.#{minorVersion}/site-packages PYTHONPATH
             CODE
             fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d/python.sh",pythonData)
+        else
+            deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python#{majorVersion}")
         end
     end
 
