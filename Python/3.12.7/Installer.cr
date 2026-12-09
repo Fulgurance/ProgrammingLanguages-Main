@@ -32,12 +32,12 @@ class Target < ISM::Software
                     path:       buildDirectoryPath)
 
         if isGreatestVersion
-            makeLink(   target: "python#{majorVersion}",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python#{majorVersion}.#{minorVersion}",
+            makeLink(   target: "python#{majorVersion}.#{minorVersion}",
+                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python#{majorVersion}",
                         type:   :symbolicLinkByOverwrite)
 
-            makeLink(   target: "python",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python#{majorVersion}",
+            makeLink(   target: "python#{majorVersion}",
+                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/python",
                         type:   :symbolicLinkByOverwrite)
 
             makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/profile.d")
