@@ -71,16 +71,6 @@ DESCRIPTORS
     selinux:
         label: policy
 
-    target:       /usr/lib/python*/config-*/python-config.py
-    type:         file
-    user:         root
-    group:        root
-    mode:         0755
-    capabilities:
-    acl:
-    selinux:
-        label: policy
-
     target:       /usr/libexec/*
     type:         file
     user:         root
@@ -92,6 +82,16 @@ DESCRIPTORS
         label: policy
 
     target:       /usr/sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /usr/lib/python/*/bin/*
     type:         file
     user:         root
     group:        root
