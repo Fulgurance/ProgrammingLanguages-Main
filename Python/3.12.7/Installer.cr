@@ -36,11 +36,38 @@ class Target < ISM::Software
         makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} altinstall",
                     path:       buildDirectoryPath)
 
+        makeLink(   target: "python#{majorVersion}.#{minorVersion}",
+                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python",
+                    type:   :symbolicLinkByOverwrite)
+
+        makeLink(   target: "python#{majorVersion}.#{minorVersion}",
+                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}",
+                    type:   :symbolicLinkByOverwrite)
+
+        makeLink(   target: "python#{majorVersion}.#{minorVersion}-config",
+                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python-config",
+                    type:   :symbolicLinkByOverwrite)
+
+        makeLink(   target: "python#{majorVersion}.#{minorVersion}-config",
+                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}-config",
+                    type:   :symbolicLinkByOverwrite)
+
         declareDefaultSymlink( path:   "/usr/bin/python",
                                target: "../lib/python/#{version}/bin/python#{majorVersion}.#{minorVersion}")
 
         declareDefaultSymlink( path:          "/usr/bin/python#{majorVersion}",
                                target:        "../lib/python/#{version}/bin/python#{majorVersion}.#{minorVersion}",
+                               versionSeries: majorVersion)
+
+        declareDefaultSymlink( path:          "/usr/bin/python#{majorVersion}.#{minorVersion}",
+                               target:        "../lib/python/#{version}/bin/python#{majorVersion}.#{minorVersion}",
+                               versionSeries: "#{majorVersion}.#{minorVersion}")
+
+        declareDefaultSymlink( path:   "/usr/lib/python/default-lib",
+                               target: "#{version}/lib")
+
+        declareDefaultSymlink( path:          "/usr/lib/python/default-lib#{majorVersion}",
+                               target:        "#{version}/lib",
                                versionSeries: majorVersion)
     end
 
