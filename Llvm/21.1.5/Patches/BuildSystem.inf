@@ -1,0 +1,14 @@
+ID
+    BuildSystem
+TITLE
+    Build System
+DESCRIPTION
+    Changes cmake/modules/HandleLLVMOptions.cmake, CMakeLists.txt.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    254704ddc13730c067d47f59a68b26579a8d15465c1ff53ef06cbfbf8872acc71c2bf1bf642ab748c799b605aa067077e672bf751e4355be8c277e43c4f60472
+ORDER
+    10
+STRIPLEVEL
+    1
