@@ -18,11 +18,10 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Llvm
     description: Enable llvm support
-    active: false
     dependencies:
         @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

@@ -31,18 +31,16 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
-    active: false
     dependencies:
         @ProgrammingLanguages-Main:Perl>=5.38.0(Pass1)
     kernelDependencies:
 
     name: Sqlite
     description: Enable sqlite support
-    active: false
     dependencies:
         @DatabaseLibraries-Main:Sqlite>=3.42.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

@@ -17,6 +17,7 @@ class Target < ISM::Software
             configureSource(arguments:     "--prefix=/usr/lib/python/#{version} \
                                             --libdir=/usr/lib/python/#{version}/lib \
                                             --enable-shared \
+                                            --without-ensurepip \
                                             --with-system-expat \
                                             #{usingGlibc ? "--enable-optimizations" : ""}",
                             path:          buildDirectoryPath,

@@ -22,10 +22,9 @@ OPTIONS
 
     name: Compiler-Rt
     description: Enable compiler-rt support
-    active: false
     dependencies:
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
