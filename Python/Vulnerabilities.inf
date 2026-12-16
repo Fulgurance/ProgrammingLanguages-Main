@@ -1,0 +1,20 @@
+VULNERABILITIES
+    ENTRY
+        ID
+            CVE-2025-4517
+        TITLE
+            Tarfile extraction filters can be bypassed
+        SEVERITY
+            critical
+        SCORE
+            9.4
+        DATE
+            2025-06-03
+        REFERENCEURL
+            https://ubuntu.com/security/CVE-2025-4517
+        AFFECTEDVERSIONS
+            >=3.12.0 ~ <3.12.11
+            >=3.13.0 ~ <3.13.4
+        FIXEDVERSIONS
+            3.12.11
+            3.13.4
