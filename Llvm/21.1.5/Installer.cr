@@ -65,7 +65,6 @@ class Target < ISM::Software
 
         if isGreatestVersion
 
-            #Glibc
             if usingGlibc
 
                 makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/ld.so.conf.d")
@@ -75,7 +74,6 @@ class Target < ISM::Software
                 CODE
                 fileWriteData("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}etc/ld.so.conf.d/llvm.conf",ldsoData)
             else
-            #Musl
                 ldData = <<-CODE
                 /usr/lib/llvm/#{majorVersion}/lib
                 CODE

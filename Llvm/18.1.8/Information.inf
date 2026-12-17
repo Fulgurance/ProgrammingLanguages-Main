@@ -28,3 +28,11 @@ OPTIONS
 UNIQUEDEPENDENCIES
 OPTIONGROUPS
 ALLOWCODEPENDENCIES
+PROVIDEDENVIRONMENT
+    name: LLVM_CONFIG
+    value: /usr/lib/llvm/${majorVersion}/bin/llvm-config
+    operation: set
+
+    name: LLVM_DIR
+    value: /usr/lib/llvm/${majorVersion}
+    operation: set

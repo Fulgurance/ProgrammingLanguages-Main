@@ -44,3 +44,11 @@ OPTIONS
 UNIQUEDEPENDENCIES
 OPTIONGROUPS
 ALLOWCODEPENDENCIES
+PROVIDEDENVIRONMENT
+    name: PYTHON
+    value: /usr/lib/python/${version}/bin/python${majorVersion}.${minorVersion}
+    operation: set
+
+    name: PKG_CONFIG_PATH
+    value: /usr/lib/python/${version}/lib/pkgconfig
+    operation: prepend

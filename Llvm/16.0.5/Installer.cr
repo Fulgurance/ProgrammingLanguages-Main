@@ -60,11 +60,11 @@ class Target < ISM::Software
             CODE
             fileWriteData("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}etc/ld.so.conf.d/llvm.conf",ldsoData)
 
-            directoryContent("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/llvm/18/bin", matchHidden: true).each do |filePath|
+            directoryContent("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/llvm/#{majorVersion}/bin", matchHidden: true).each do |filePath|
 
                 fileName = filePath.lchop(filePath[0..filePath.rindex("/")])
 
-                makeLink(   target: "/usr/lib/llvm/18/bin/#{fileName}",
+                makeLink(   target: "/usr/lib/llvm/#{majorVersion}/bin/#{fileName}",
                             path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/#{fileName}",
                             type:   :symbolicLinkByOverwrite)
 
