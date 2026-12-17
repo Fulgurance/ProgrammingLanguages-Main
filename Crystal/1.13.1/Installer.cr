@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         makeSource( path:           buildDirectoryPath,
-                    environment:    {   "PATH" => "#{workDirectoryPath}/Crystal-Compiler-#{version}/bin:$PATH"})
+                    environment:    {   "CRYSTAL" => "#{workDirectoryPath}/Crystal-Compiler-#{version}/bin/crystal"})
     end
 
     def prepareInstallation

@@ -36,3 +36,11 @@ PROVIDEDENVIRONMENT
     name: LLVM_DIR
     value: /usr/lib/llvm/${majorVersion}
     operation: set
+
+    name: CMAKE_PREFIX_PATH
+    value: /usr/lib/llvm/${majorVersion}
+    operation: prepend
+
+    name: CMAKE_PROGRAM_PATH
+    value: /usr/lib/llvm/${majorVersion}/bin
+    operation: prepend

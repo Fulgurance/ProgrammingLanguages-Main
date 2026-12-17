@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         makeSource( path:           buildDirectoryPath,
-                    environment:    {   "PATH" => "#{workDirectoryPath}/Crystal-Compiler-#{version}/bin:${LLVM_DIR}/bin:$PATH"})
+                    environment:    {   "CRYSTAL" => "#{workDirectoryPath}/Crystal-Compiler-#{version}/bin/crystal"})
     end
     
     def prepareInstallation
@@ -12,7 +12,7 @@ class Target < ISM::Software
 
         makeSource( arguments:  "PREFIX=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install_compiler install_completions",
                     path:       buildDirectoryPath,
-                    environment:    {   "PATH" => "#{workDirectoryPath}/Crystal-Compiler-#{version}/bin:${LLVM_DIR}/bin:$PATH"})
+                    environment:    {   "CRYSTAL" => "#{workDirectoryPath}/Crystal-Compiler-#{version}/bin/crystal"})
     end
 
 end
