@@ -14,7 +14,7 @@ DEPENDENCIES
         @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
         @NetworkingLibraries-Main:Curl>=8.2.1
         @ProgrammingTools-Main:Cmake>=3.27.2
-        @ProgrammingLanguages-Main:Llvm>=17.0.0
+        @ProgrammingLanguages-Main:Llvm>=19.0.0
         @NetworkingLibraries-Main:Libssh2>=1.11.0
         @DatabaseLibraries-Main:Sqlite>=3.42.0
 KERNELDEPENDENCIES

@@ -30,7 +30,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 
@@ -42,7 +42,7 @@ class Target < ISM::Software
     def clean
         super
 
-        deleteFile("#{Ism.settings.rootPath}usr/lib/libjs_static.ajs")
+        deleteFile("#{rootPath}usr/lib/libjs_static.ajs")
     end
 
 end

@@ -19,7 +19,7 @@ class Target < ISM::Software
         super
 
         runCmakeCommand(arguments:      "-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm/16        \
-                                        -DLLVM_HOST_TRIPLE=#{Ism.settings.systemTarget} \
+                                        -DLLVM_HOST_TRIPLE=#{systemTarget} \
                                         -DLLVM_ENABLE_FFI=ON                            \
                                         -DCMAKE_BUILD_TYPE=Release                      \
                                         -DLLVM_BUILD_LLVM_DYLIB=ON                      \
@@ -43,29 +43,29 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
         copyFile(   "#{buildDirectoryPath}/bin/FileCheck",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/FileCheck")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/FileCheck")
 
         if isGreatestVersion
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/ld.so.conf.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/ld.so.conf.d")
 
             ldsoData = <<-CODE
             /usr/lib/llvm/#{majorVersion}/lib
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}etc/ld.so.conf.d/llvm.conf",ldsoData)
+            fileWriteData("#{builtSoftwareDirectoryPath}/#{rootPath}etc/ld.so.conf.d/llvm.conf",ldsoData)
 
-            directoryContent("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/llvm/#{majorVersion}/bin", matchHidden: true).each do |filePath|
+            directoryContent("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/llvm/#{majorVersion}/bin", matchHidden: true).each do |filePath|
 
                 fileName = filePath.lchop(filePath[0..filePath.rindex("/")])
 
                 makeLink(   target: "/usr/lib/llvm/#{majorVersion}/bin/#{fileName}",
-                            path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/#{fileName}",
+                            path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/#{fileName}",
                             type:   :symbolicLinkByOverwrite)
 
             end

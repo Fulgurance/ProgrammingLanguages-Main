@@ -22,10 +22,10 @@ class Target < ISM::Software
         super
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/bin",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/bin")
+                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/bin")
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/lib",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/lib")
+                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/lib")
     end
 
 end

@@ -38,18 +38,18 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} \
-                                INSTALL_TOP=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr \
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} \
+                                INSTALL_TOP=#{builtSoftwareDirectoryPath}#{rootPath}/usr \
                                 INSTALL_DATA=\"cp -d\" \
-                                INSTALL_MAN=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/man/man1 \
+                                INSTALL_MAN=#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/man/man1 \
                                 TO_LIB=\"liblua.so liblua.so.5.4 liblua.so.5.4.7\" \
                                 install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/pkgconfig")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig")
 
         copyFile(   "#{buildDirectoryPath}/lua.pc",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/pkgconfig/lua.pc")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig/lua.pc")
     end
 
 end

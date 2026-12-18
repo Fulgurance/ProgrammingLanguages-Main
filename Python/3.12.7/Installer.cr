@@ -34,23 +34,23 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} altinstall",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} altinstall",
                     path:       buildDirectoryPath)
 
         makeLink(   target: "python#{majorVersion}.#{minorVersion}",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "python#{majorVersion}.#{minorVersion}",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "python#{majorVersion}.#{minorVersion}-config",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python-config",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python-config",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "python#{majorVersion}.#{minorVersion}-config",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}-config",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}-config",
                     type:   :symbolicLinkByOverwrite)
 
         declareDefaultSymlink( path:   "/usr/bin/python",

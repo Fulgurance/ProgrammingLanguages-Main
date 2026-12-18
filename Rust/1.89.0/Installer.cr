@@ -3,16 +3,16 @@ class Target < ISM::Software
     def prepare
         super
 
-        architecture = Ism.settings.systemTargetArchitecture
-        os = Ism.settings.systemTargetOs
-        abi = Ism.settings.systemTargetAbi
+        architecture = systemTargetArchitecture
+        os = systemTargetOs
+        abi = systemTargetAbi
         target = "#{architecture}-unknown-#{os}-#{abi}"
 
         configData = <<-CODE
         change-id = "ignore"
 
         [llvm]
-        targets = "X86"
+        download-ci-llvm = false
         link-shared = true
 
         [build]
@@ -32,9 +32,11 @@ class Target < ISM::Software
         channel = "stable"
         lto = "thin"
         codegen-units = 1
+        lld = false
 
         [target.#{target}]
         crt-static = false
+        llvm-config = "#{use(variable: "LLVM_CONFIG")}"
         CODE
         fileWriteData("#{buildDirectoryPath}/config.toml",configData)
     end
@@ -53,11 +55,11 @@ class Target < ISM::Software
 
         runPythonCommand(   arguments:      "./x.py install rustc std cargo",
                             path:           buildDirectoryPath,
-                            environment:    {   "DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}",
+                            environment:    {   "DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}",
                                                 "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
                                                 "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1"})
 
-        deleteAllFilesRecursivelyFinishing( path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}",
+        deleteAllFilesRecursivelyFinishing( path:       "#{builtSoftwareDirectoryPath}#{rootPath}",
                                             extensions: ["old"])
     end
 

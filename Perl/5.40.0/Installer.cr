@@ -56,10 +56,10 @@ class Target < ISM::Software
         super
 
         if option("Pass1")
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                         path:       buildDirectoryPath)
         else
-            makeSource( arguments:      "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+            makeSource( arguments:      "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                         path:           buildDirectoryPath,
                         environment:    {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
