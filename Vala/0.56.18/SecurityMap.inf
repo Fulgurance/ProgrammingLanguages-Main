@@ -90,3 +90,13 @@ DESCRIPTORS
     acl:
     selinux:
         label: policy
+
+    target:       /usr/lib/vala-0.56/gen-introspect-0.56
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy

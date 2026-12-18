@@ -90,3 +90,13 @@ DESCRIPTORS
     acl:
     selinux:
         label: policy
+
+    target:       /usr/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-objcopy
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
