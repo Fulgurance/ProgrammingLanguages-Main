@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://www.ruby-lang.org
 DEPENDENCIES
-        @BaseLibraries-Main:Libyaml>=0.2.5
+    @BaseLibraries-Main:Libyaml>=0.2.5
 PROVIDEDENVIRONMENT
     name: RUBY
     value: /usr/bin/ruby

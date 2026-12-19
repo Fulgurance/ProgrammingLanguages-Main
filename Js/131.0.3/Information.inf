@@ -11,9 +11,9 @@ DESCRIPTION
 WEBSITE
     https://spidermonkey.dev
 DEPENDENCIES
-        @BaseLibraries-Main:Icu>=73.2.0
-        @ProgrammingLanguages-Main:Rust>=1.71.1
-        @Utilities-Main:Which>=2.21.0
+    @BaseLibraries-Main:Icu>=73.2.0
+    @ProgrammingLanguages-Main:Rust>=1.71.1
+    @Utilities-Main:Which>=2.21.0
 OPTIONS
     name: Llvm
     description: Enable llvm support

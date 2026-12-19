@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/llvm/llvm-project
 DEPENDENCIES
-        @ProgrammingTools-Main:Cmake>=3.27.2
+    @ProgrammingTools-Main:Cmake>=3.27.2
 OPTIONS
     name: Clang
     description: Enable clang support

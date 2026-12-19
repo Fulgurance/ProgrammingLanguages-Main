@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://www.lua.org
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
+    @SystemBase-Main:SystemBase>=0.2.0

@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://crystal-lang.org/
 DEPENDENCIES
-        @ProgrammingLanguages-Main:Llvm>=8.0.0
-        @ProgrammingTools-Main:Gc>=7.6.0
-        @NetworkingLibraries-Main:Libevent>=2.1.12
-        @BaseLibraries-Main:Pcre2>=10.37.0
+    @ProgrammingLanguages-Main:Llvm>=8.0.0
+    @ProgrammingTools-Main:Gc>=7.6.0
+    @NetworkingLibraries-Main:Libevent>=2.1.12
+    @BaseLibraries-Main:Pcre2>=10.37.0
