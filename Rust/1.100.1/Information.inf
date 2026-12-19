@@ -17,11 +17,6 @@ DEPENDENCIES
         @ProgrammingLanguages-Main:Llvm>=21.0.0
         @NetworkingLibraries-Main:Libssh2>=1.11.0
         @DatabaseLibraries-Main:Sqlite>=3.42.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
 PROVIDEDENVIRONMENT
     name: RUSTC
     value: /usr/bin/rustc

@@ -12,11 +12,6 @@ WEBSITE
     https://www.ruby-lang.org
 DEPENDENCIES
         @BaseLibraries-Main:Libyaml>=0.2.5
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
 PROVIDEDENVIRONMENT
     name: RUBY
     value: /usr/bin/ruby

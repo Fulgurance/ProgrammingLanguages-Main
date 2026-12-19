@@ -12,22 +12,13 @@ WEBSITE
     https://github.com/llvm/llvm-project
 DEPENDENCIES
         @ProgrammingTools-Main:Cmake>=3.27.2
-KERNELDEPENDENCIES
 OPTIONS
     name: Clang
     description: Enable clang support
     active: true
-    dependencies:
-    kernelDependencies:
 
     name: Compiler-Rt
     description: Enable compiler-rt support
-    dependencies:
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
 PROVIDEDENVIRONMENT
     name: LLVM_CONFIG
     value: /usr/lib/llvm/${majorVersion}/bin/llvm-config

@@ -14,8 +14,3 @@ DEPENDENCIES
         @BaseLibraries-Main:Glib>=2.76.4
         @BaseLibraries-Main:Gobject-Introspection>=1.76.1
         @GraphicsLibraries-Main:Graphviz>=12.2.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

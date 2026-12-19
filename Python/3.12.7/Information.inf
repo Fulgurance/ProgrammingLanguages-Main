@@ -27,23 +27,16 @@ DEPENDENCIES
         @SecuritySoftwares-Main:Openssl>=3.1.2
         @Archivers-Main:Bzip2>=1.0.8
         @BaseLibraries-Main:Zlib>=1.2.13
-KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @ProgrammingLanguages-Main:Perl>=5.38.0(Pass1)
-    kernelDependencies:
 
     name: Sqlite
     description: Enable sqlite support
     dependencies:
         @DatabaseLibraries-Main:Sqlite>=3.42.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
 PROVIDEDENVIRONMENT
     name: PYTHON
     value: /usr/lib/python/${version}/bin/python${majorVersion}.${minorVersion}

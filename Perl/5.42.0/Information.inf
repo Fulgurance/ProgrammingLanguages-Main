@@ -20,17 +20,11 @@ DEPENDENCIES
         @Utilities-Main:Sed>=4.9.0
         @BaseLibraries-Main:Gdbm>=1.23.0
         @BaseLibraries-Main:Zlib>=1.2.13
-KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @ProgrammingTools-Main:Bison>=3.8.2(Pass1)
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
 PROVIDEDENVIRONMENT
     name: PERL
     value: /usr/bin/perl

@@ -15,8 +15,3 @@ DEPENDENCIES
         @ProgrammingTools-Main:Gc>=7.6.0
         @NetworkingLibraries-Main:Libevent>=2.1.12
         @BaseLibraries-Main:Pcre2>=10.37.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
