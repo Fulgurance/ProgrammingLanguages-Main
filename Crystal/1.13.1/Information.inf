@@ -1,5 +1,3 @@
-PORT
-    ProgrammingLanguages-Main
 NAME
     Crystal
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    A compiled language for humans and computers inspired by Ruby syntax
+    Compiles statically typed Crystal programs into native executables using LLVM.
 WEBSITE
     https://crystal-lang.org/
 DEPENDENCIES

@@ -44,7 +44,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        usingGlibc = component("C-Library").uniqueDependencyIsEnabled("@ProgrammingTools-Main:Glibc")
+        usingGlibc = component("C-Library") == "Glibc"
 
         makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
 

@@ -1,5 +1,3 @@
-PORT
-    ProgrammingLanguages-Main
 NAME
     Lua
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Powerful, efficient, lightweight, embeddable scripting language
+    Runs lightweight scripts and embeds a programmable interpreter in native applications.
 WEBSITE
     https://www.lua.org
 DEPENDENCIES
