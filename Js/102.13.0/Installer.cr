@@ -10,7 +10,7 @@ class Target < ISM::Software
     def configure
         super
 
-        runFile(file:       "../js/src/configure.in",
+        runLocalTool(name: "Configure",
                 arguments:  "--prefix=/usr          \
                             --with-intl-api         \
                             --with-system-zlib      \
@@ -18,31 +18,25 @@ class Target < ISM::Software
                             --disable-jemalloc      \
                             --disable-debug-symbols \
                             --enable-readline",
-                path:       buildDirectoryPath)
+                path:       buildPath)
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
     def install
         super
 
-    end
-
-    def clean
-        super
-
-        deleteFile("#{rootPath}usr/lib/libjs_static.ajs")
     end
 
 end

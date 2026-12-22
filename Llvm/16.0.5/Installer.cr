@@ -4,14 +4,14 @@ class Target < ISM::Software
         @buildDirectory = true
         super
 
-        if option("Clang")
-            moveFile(   "#{workDirectoryPath}/Clang",
-                        "#{mainWorkDirectoryPath}/tools/clang")
+        if option(name: "Clang")
+            moveFile(   path: "#{workPath}/Clang",
+                        newPath: "#{sourcePath}/tools/clang")
         end
 
-        if option("Compiler-Rt")
-            moveFile(   "#{workDirectoryPath}/Compiler-Rt",
-                        "#{mainWorkDirectoryPath}/projects/compiler-rt")
+        if option(name: "Compiler-Rt")
+            moveFile(   path: "#{workPath}/Compiler-Rt",
+                        newPath: "#{sourcePath}/projects/compiler-rt")
         end
     end
     
@@ -30,42 +30,42 @@ class Target < ISM::Software
                                         -DLLVM_INCLUDE_BENCHMARKS=OFF                   \
                                         -DCLANG_DEFAULT_PIE_ON_LINUX=ON                 \
                                         -Wno-dev -G Ninja ..",
-                        path:           buildDirectoryPath,
+                        path:           buildPath,
                         environment:    {"CC" => "gcc","CXX" => "g++"})
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
+        createDirectory(path: "#{stagedPath}/usr/bin")
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        copyFile(   "#{buildDirectoryPath}/bin/FileCheck",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/FileCheck")
+        copyFile(   path: "#{buildPath}/bin/FileCheck",
+                    targetPath: "#{stagedPath}/usr/bin/FileCheck")
 
         if isGreatestVersion
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/ld.so.conf.d")
+            createDirectory(path: "#{stagedPath}etc/ld.so.conf.d")
 
             ldsoData = <<-CODE
             /usr/lib/llvm/#{majorVersion}/lib
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}/#{rootPath}etc/ld.so.conf.d/llvm.conf",ldsoData)
+            writeFile(path: "#{stagedPath}etc/ld.so.conf.d/llvm.conf",data: ldsoData)
 
-            directoryContent("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/llvm/#{majorVersion}/bin", matchHidden: true).each do |filePath|
+            dirContent(path: "#{stagedPath}/usr/lib/llvm/#{majorVersion}/bin", matchHidden: true).each do |filePath|
 
                 fileName = filePath.lchop(filePath[0..filePath.rindex("/")])
 
-                makeLink(   target: "/usr/lib/llvm/#{majorVersion}/bin/#{fileName}",
-                            path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/#{fileName}",
+                createSymlink(   target: "/usr/lib/llvm/#{majorVersion}/bin/#{fileName}",
+                            path:   "#{stagedPath}/usr/bin/#{fileName}",
                             type:   :symbolicLinkByOverwrite)
 
             end

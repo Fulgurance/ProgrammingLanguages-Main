@@ -36,16 +36,16 @@ class Target < ISM::Software
 
         [target.#{target}]
         crt-static = false
-        llvm-config = "#{use(variable: "LLVM_CONFIG")}"
+        llvm-config = "#{get(variable: "LLVM_CONFIG")}"
         CODE
-        fileWriteData("#{buildDirectoryPath}/config.toml",configData)
+        writeFile(path: "#{buildPath}/config.toml",data: configData)
     end
 
     def build
         super
 
         runPythonCommand(   arguments:      "./x.py build library/std",
-                            path:           buildDirectoryPath,
+                            path:           buildPath,
                             environment:    {   "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
                                                 "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1"})
     end
@@ -54,12 +54,12 @@ class Target < ISM::Software
         super
 
         runPythonCommand(   arguments:      "./x.py install rustc std cargo",
-                            path:           buildDirectoryPath,
-                            environment:    {   "DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}",
+                            path:           buildPath,
+                            environment:    {   "DESTDIR" => "#{stagedPath}",
                                                 "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
                                                 "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1"})
 
-        deleteAllFilesRecursivelyFinishing( path:       "#{builtSoftwareDirectoryPath}#{rootPath}",
+        deleteMatchingFiles( path:       "#{stagedPath}",
                                             extensions: ["old"])
     end
 

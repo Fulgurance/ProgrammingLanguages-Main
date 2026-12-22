@@ -9,23 +9,23 @@ class Target < ISM::Software
     def build
         super
 
-        runFile(file:       "make.bash",
-                path:       buildDirectoryPath,
+        runLocalTool(name: "Make",
+                path:       buildPath,
                 environment:    {   "GOARCH" => "amd64",
                                     "GOAMD64" => "v1",
                                     "GOROOT_FINAL" => "/usr/lib/go",
                                     "GOTOOLCHAIN" => "local",
-                                    "GOROOT_BOOTSTRAP" => "#{workDirectoryPath}/Go-Compiler-#{version}"})
+                                    "GOROOT_BOOTSTRAP" => "#{workPath}/Go-Compiler-#{version}"})
     end
     
     def prepareInstallation
         super
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/bin",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/bin")
+        moveFile(   path:       "#{sourcePath}/bin",
+                    newPath:    "#{stagedPath}/bin")
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/lib",
-                    newPath:    "#{builtSoftwareDirectoryPath}/#{rootPath}/lib")
+        moveFile(   path:       "#{sourcePath}/lib",
+                    newPath:    "#{stagedPath}/lib")
     end
 
 end

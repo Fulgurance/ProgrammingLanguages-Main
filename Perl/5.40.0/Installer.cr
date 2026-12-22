@@ -3,8 +3,8 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            runFile(file:       "Configure",
+        if option(name: "Pass1")
+            runLocalTool(name: "Configure",
                     arguments:  "-des                                                               \
                                 -Dprefix=/usr                                                       \
                                 -Dvendorprefix=/usr                                                 \
@@ -18,9 +18,9 @@ class Target < ISM::Software
                                 -Dman1dir=/usr/share/man/man1                                       \
                                 -Dman3dir=/usr/share/man/man3                                       \
                                 -Duseithreads",
-                    path:       buildDirectoryPath)
+                    path:       buildPath)
         else
-            runFile(file:           "Configure",
+            runLocalTool(name: "Configure",
                     arguments:      "-des                                                               \
                                     -Dprefix=/usr                                                       \
                                     -Dvendorprefix=/usr                                                 \
@@ -36,7 +36,7 @@ class Target < ISM::Software
                                     -Duseshrplib                                                        \
                                     -Duseithreads                                                       \
                                     -Dusethreads",
-                    path:           buildDirectoryPath,
+                    path:           buildPath,
                     environment:    {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
     end
@@ -44,10 +44,10 @@ class Target < ISM::Software
     def build
         super
 
-        if option("Pass1")
-            makeSource(path: buildDirectoryPath)
+        if option(name: "Pass1")
+            runMakeCommand(path: buildPath)
         else
-            makeSource( path:           buildDirectoryPath,
+            runMakeCommand( path:           buildPath,
                         environment:    {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
     end
@@ -55,12 +55,12 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        if option("Pass1")
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                        path:       buildDirectoryPath)
+        if option(name: "Pass1")
+            runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                        path:       buildPath)
         else
-            makeSource( arguments:      "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                        path:           buildDirectoryPath,
+            runMakeCommand( arguments:      "DESTDIR=#{stagedPath} install",
+                        path:           buildPath,
                         environment:    {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
     end

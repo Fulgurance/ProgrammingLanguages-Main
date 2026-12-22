@@ -3,54 +3,54 @@ class Target < ISM::Software
     def configure
         super
 
-        usingGlibc = component("C-Library") == "Glibc"
+        usingGlibc = component(name: "C-Library") == "Glibc"
 
 
-        if option("Pass1")
-            configureSource(arguments:     "--prefix=/usr/lib/python/#{version} \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:     "--prefix=/usr/lib/python/#{version} \
                                             --libdir=/usr/lib/python/#{version}/lib \
                                             --enable-shared \
                                             --without-ensurepip",
-                            path:          buildDirectoryPath,
-                            environment:   {"LDFLAGS" => "#{ENV["LDFLAGS"]?} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
+                            path:          buildPath,
+                            environment:   {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
         else
-            configureSource(arguments:     "--prefix=/usr/lib/python/#{version} \
+            runConfigureCommand(arguments:     "--prefix=/usr/lib/python/#{version} \
                                             --libdir=/usr/lib/python/#{version}/lib \
                                             --enable-shared \
                                             --without-ensurepip \
                                             --with-system-expat \
                                             #{usingGlibc ? "--enable-optimizations" : ""}",
-                            path:          buildDirectoryPath,
-                            environment:   {"LDFLAGS" => "#{ENV["LDFLAGS"]?} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
+                            path:          buildPath,
+                            environment:   {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
         end
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} altinstall",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} altinstall",
+                    path:       buildPath)
 
-        makeLink(   target: "python#{majorVersion}.#{minorVersion}",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python",
+        createSymlink(   target: "python#{majorVersion}.#{minorVersion}",
+                    path:   "#{stagedPath}usr/lib/python/#{version}/bin/python",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "python#{majorVersion}.#{minorVersion}",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}",
+        createSymlink(   target: "python#{majorVersion}.#{minorVersion}",
+                    path:   "#{stagedPath}usr/lib/python/#{version}/bin/python#{majorVersion}",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "python#{majorVersion}.#{minorVersion}-config",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python-config",
+        createSymlink(   target: "python#{majorVersion}.#{minorVersion}-config",
+                    path:   "#{stagedPath}usr/lib/python/#{version}/bin/python-config",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "python#{majorVersion}.#{minorVersion}-config",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/python/#{version}/bin/python#{majorVersion}-config",
+        createSymlink(   target: "python#{majorVersion}.#{minorVersion}-config",
+                    path:   "#{stagedPath}usr/lib/python/#{version}/bin/python#{majorVersion}-config",
                     type:   :symbolicLinkByOverwrite)
 
         declareDefaultSymlink( path:   "/usr/bin/python",

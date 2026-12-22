@@ -25,31 +25,31 @@ class Target < ISM::Software
         Libs: -L${libdir} -llua -lm -ldl
         Cflags: -I${includedir}
         CODE
-        fileWriteData("#{buildDirectoryPath}/lua.pc",luaData)
+        writeFile(path: "#{buildPath}/lua.pc",data: luaData)
     end
     
     def build
         super
 
-        makeSource( arguments: "linux",
-                    path: buildDirectoryPath)
+        runMakeCommand( arguments: "linux",
+                    path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} \
-                                INSTALL_TOP=#{builtSoftwareDirectoryPath}#{rootPath}/usr \
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} \
+                                INSTALL_TOP=#{stagedPath}/usr \
                                 INSTALL_DATA=\"cp -d\" \
-                                INSTALL_MAN=#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/man/man1 \
+                                INSTALL_MAN=#{stagedPath}/usr/share/man/man1 \
                                 TO_LIB=\"liblua.so liblua.so.5.4 liblua.so.5.4.7\" \
                                 install",
-                    path:       buildDirectoryPath)
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig")
+        createDirectory(path: "#{stagedPath}/usr/lib/pkgconfig")
 
-        copyFile(   "#{buildDirectoryPath}/lua.pc",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/pkgconfig/lua.pc")
+        copyFile(   path: "#{buildPath}/lua.pc",
+                    targetPath: "#{stagedPath}/usr/lib/pkgconfig/lua.pc")
     end
 
 end

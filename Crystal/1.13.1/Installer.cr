@@ -3,15 +3,15 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource( path:           buildDirectoryPath,
-                    environment:    {   "CRYSTAL" => "#{workDirectoryPath}/Crystal-Compiler-#{version}/bin/crystal"})
+        runMakeCommand( path:           buildPath,
+                    environment:    {   "CRYSTAL" => "#{workPath}/Crystal-Compiler-#{version}/bin/crystal"})
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "PREFIX=/usr DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "PREFIX=/usr DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

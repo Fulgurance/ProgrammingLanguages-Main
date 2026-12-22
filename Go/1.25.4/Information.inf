@@ -10,3 +10,9 @@ WEBSITE
     https://go.googlesource.com/go
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+ALLOWEDLOCALTOOLS
+    name: Make
+    type: Script
+    location: Source
+    path: src/make.bash
+    phases: Build

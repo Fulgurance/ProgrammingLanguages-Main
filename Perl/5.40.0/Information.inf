@@ -27,3 +27,9 @@ PROVIDEDENVIRONMENT
     name: PERL
     value: /usr/bin/perl
     operation: set
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: Configure
+    phases: Configure

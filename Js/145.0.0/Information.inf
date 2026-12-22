@@ -17,3 +17,9 @@ OPTIONS
     description: Enable llvm support
     dependencies:
         @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: js/src/configure
+    phases: Configure
