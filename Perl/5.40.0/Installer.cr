@@ -5,7 +5,7 @@ class Target < ISM::Software
 
         if option(name: "Pass1")
             runLocalTool(name: "Configure",
-                    arguments:  "-des                                                               \
+                         arguments: "-des                                                               \
                                 -Dprefix=/usr                                                       \
                                 -Dvendorprefix=/usr                                                 \
                                 -Duseshrplib                                                        \
@@ -18,10 +18,10 @@ class Target < ISM::Software
                                 -Dman1dir=/usr/share/man/man1                                       \
                                 -Dman3dir=/usr/share/man/man3                                       \
                                 -Duseithreads",
-                    path:       buildPath)
+                         path: buildPath)
         else
             runLocalTool(name: "Configure",
-                    arguments:      "-des                                                               \
+                         arguments: "-des                                                               \
                                     -Dprefix=/usr                                                       \
                                     -Dvendorprefix=/usr                                                 \
                                     -Dprivlib=/usr/lib/perl#{majorVersion}/#{version}/core_perl         \
@@ -36,8 +36,8 @@ class Target < ISM::Software
                                     -Duseshrplib                                                        \
                                     -Duseithreads                                                       \
                                     -Dusethreads",
-                    path:           buildPath,
-                    environment:    {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
+                         path: buildPath,
+                         environment: {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
     end
     

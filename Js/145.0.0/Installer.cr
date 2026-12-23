@@ -11,14 +11,14 @@ class Target < ISM::Software
         super
 
         runLocalTool(name: "Configure",
-                arguments:  "--prefix=/usr          \
-                            --with-intl-api         \
-                            --with-system-zlib      \
-                            --with-system-icu       \
-                            --disable-jemalloc      \
-                            --disable-debug-symbols \
-                            --enable-readline",
-                path:       buildPath)
+                     arguments: "--prefix=/usr          \
+                                 --with-intl-api         \
+                                 --with-system-zlib      \
+                                 --with-system-icu       \
+                                 --disable-jemalloc      \
+                                 --disable-debug-symbols \
+                                 --enable-readline",
+                     path: buildPath)
     end
     
     def build

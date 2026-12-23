@@ -23,3 +23,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: js/src/configure
     phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --with-intl-api --with-system-zlib --with-system-icu --disable-jemalloc --disable-debug-symbols --enable-readline
+    phases: Configure

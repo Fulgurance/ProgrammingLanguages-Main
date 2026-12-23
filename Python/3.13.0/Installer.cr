@@ -7,21 +7,23 @@ class Target < ISM::Software
 
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:     "--prefix=/usr/lib/python/#{version} \
-                                            --libdir=/usr/lib/python/#{version}/lib \
-                                            --enable-shared \
-                                            --without-ensurepip",
-                            path:          buildPath,
-                            environment:   {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr/lib/python/#{version} \
+                                     --libdir=/usr/lib/python/#{version}/lib \
+                                     --enable-shared \
+                                     --without-ensurepip",
+                         path: buildPath,
+                         environment: {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
         else
-            runConfigureCommand(arguments:     "--prefix=/usr/lib/python/#{version} \
-                                            --libdir=/usr/lib/python/#{version}/lib \
-                                            --enable-shared \
-                                            --without-ensurepip \
-                                            --with-system-expat \
-                                            #{usingGlibc ? "--enable-optimizations" : ""}",
-                            path:          buildPath,
-                            environment:   {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr/lib/python/#{version} \
+                                     --libdir=/usr/lib/python/#{version}/lib \
+                                     --enable-shared \
+                                     --without-ensurepip \
+                                     --with-system-expat \
+                                     #{usingGlibc ? "--enable-optimizations" : ""}",
+                         path: buildPath,
+                         environment: {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
         end
     end
 

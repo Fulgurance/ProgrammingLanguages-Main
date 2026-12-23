@@ -12,3 +12,13 @@ DEPENDENCIES
     @BaseLibraries-Main:Glib>=2.76.4
     @BaseLibraries-Main:Gobject-Introspection>=1.76.1
     @GraphicsLibraries-Main:Graphviz>=12.2.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

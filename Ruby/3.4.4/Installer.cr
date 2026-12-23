@@ -3,16 +3,17 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --disable-rpath         \
-                                    --enable-shared         \
-                                    --without-valgrind      \
-                                    --without-baseruby      \
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --disable-rpath         \
+                                 --enable-shared         \
+                                 --without-valgrind      \
+                                 --without-baseruby      \
                                     ac_cv_func_qsort_r=no   \
-                                    --disable-install-doc   \
-                                    --disable-install-rdoc  \
-                                    --disable-install-capi",
-                        path:       buildPath)
+                                 --disable-install-doc   \
+                                 --disable-install-rdoc  \
+                                 --disable-install-capi",
+                     path: buildPath)
     end
     
     def build

@@ -45,3 +45,16 @@ PROVIDEDENVIRONMENT
     operation: prepend
 MULTIPLEVERSIONS
     minor
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr/lib/python/${version} --libdir=/usr/lib/python/${version}/lib --enable-shared --without-ensurepip
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr/lib/python/${version} --libdir=/usr/lib/python/${version}/lib --enable-shared --without-ensurepip --with-system-expat {{--enable-optimizations|}}
+    phases: Configure

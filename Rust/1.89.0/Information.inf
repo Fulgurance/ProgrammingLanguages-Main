@@ -16,6 +16,18 @@ DEPENDENCIES
     @NetworkingLibraries-Main:Libssh2>=1.11.0
     @DatabaseLibraries-Main:Sqlite>=3.42.0
 PROVIDEDENVIRONMENT
+    name: LIBSSH2_SYS_USE_PKG_CONFIG
+    value: 1
+    operation: set
+    scope: local
+    name: LIBSQLITE3_SYS_USE_PKG_CONFIG
+    value: 1
+    operation: set
+    scope: local
+    name: CARGO_NET_OFFLINE
+    value: true
+    operation: set
+    scope: local
     name: RUSTC
     value: /usr/bin/rustc
     operation: set
@@ -23,3 +35,17 @@ PROVIDEDENVIRONMENT
     name: CARGO
     value: /usr/bin/cargo
     operation: set
+ALLOWEDLOCALTOOLS
+    name: Bootstrap
+    type: Script
+    interpreter: Python
+    location: Source
+    path: x.py
+    phases: Build PrepareInstallation
+ALLOWEDARGUMENTS
+    tool: Bootstrap
+    sequence: dist --stage 2 rustc rust-std cargo
+    phases: Build
+    tool: Bootstrap
+    sequence: install --stage 2 compiler/rustc library/std cargo
+    phases: PrepareInstallation

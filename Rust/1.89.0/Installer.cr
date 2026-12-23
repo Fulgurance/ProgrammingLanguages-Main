@@ -21,14 +21,18 @@ class Target < ISM::Software
         docs = false
         extended = true
         locked-deps = true
-        tools = ["cargo", "rustdoc"]
         vendor = true
+        rustc = "#{sourcePath}/seed/#{target}/stage0/bin/rustc"
+        cargo = "#{sourcePath}/seed/#{target}/stage0/bin/cargo"
+        tools = ["cargo"]
 
         [install]
         prefix = "/usr"
         docdir = "share/doc/rustc-#{version}"
 
         [rust]
+        download-rustc = false
+        codegen-tests = false
         channel = "stable"
         lto = "thin"
         codegen-units = 1
@@ -38,26 +42,24 @@ class Target < ISM::Software
         crt-static = false
         llvm-config = "#{get(variable: "LLVM_CONFIG")}"
         CODE
-        writeFile(path: "#{buildPath}/config.toml",data: configData)
+        writeFile(path: "#{buildPath}/bootstrap.toml",data: configData)
     end
 
     def build
         super
 
-        runPythonCommand(   arguments:      "./x.py build library/std",
-                            path:           buildPath,
-                            environment:    {   "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
-                                                "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1"})
+        runLocalTool(name: "Bootstrap",
+                     arguments: "dist --stage 2 rustc rust-std cargo",
+                     path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        runPythonCommand(   arguments:      "./x.py install rustc std cargo",
-                            path:           buildPath,
-                            environment:    {   "DESTDIR" => "#{stagedPath}",
-                                                "LIBSSH2_SYS_USE_PKG_CONFIG" => "1",
-                                                "LIBSQLITE3_SYS_USE_PKG_CONFIG" => "1"})
+        runLocalTool(name: "Bootstrap",
+                     arguments: "install --stage 2 compiler/rustc library/std cargo",
+                     path: buildPath,
+                     environment: {"DESTDIR" => stagedPath})
 
         deleteMatchingFiles( path:       "#{stagedPath}",
                                             extensions: ["old"])
