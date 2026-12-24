@@ -17,8 +17,8 @@ DEPENDENCIES
     @ProgrammingTools-Main:Gcc>=14.2.0
     Component:C-Library
     @ProgrammingTools-Main:Pkgconf>=2.3.0
-    @Utilities-Main:Grep>=3.11.0
-    @Utilities-Main:Sed>=4.9.0
+    @Utilities-Main:Grep>=3.11
+    @Utilities-Main:Sed>=4.9
     @Xml-Main:Expat>=2.5.0
     @BaseLibraries-Main:Gdbm>=1.23.0
     @BaseLibraries-Main:Libffi>=3.4.4
@@ -43,8 +43,6 @@ PROVIDEDENVIRONMENT
     name: PKG_CONFIG_PATH
     value: /usr/lib/python/${version}/lib/pkgconfig
     operation: prepend
-MULTIPLEVERSIONS
-    minor
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script

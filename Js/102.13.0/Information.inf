@@ -11,7 +11,7 @@ WEBSITE
 DEPENDENCIES
     @BaseLibraries-Main:Icu>=73.2.0
     @ProgrammingLanguages-Main:Rust>=1.71.1
-    @Utilities-Main:Which>=2.21.0
+    @Utilities-Main:Which>=2.21
 OPTIONS
     name: Llvm
     description: Enable llvm support

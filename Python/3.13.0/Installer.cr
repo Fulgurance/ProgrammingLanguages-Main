@@ -39,32 +39,32 @@ class Target < ISM::Software
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} altinstall",
                     path:       buildPath)
 
-        createSymlink(   target: "python#{majorVersion}.#{minorVersion}",
+        createSymlink(   target: "python#{versionFamily}",
                     path:   "#{stagedPath}usr/lib/python/#{version}/bin/python",
                     type:   :symbolicLinkByOverwrite)
 
-        createSymlink(   target: "python#{majorVersion}.#{minorVersion}",
+        createSymlink(   target: "python#{versionFamily}",
                     path:   "#{stagedPath}usr/lib/python/#{version}/bin/python#{majorVersion}",
                     type:   :symbolicLinkByOverwrite)
 
-        createSymlink(   target: "python#{majorVersion}.#{minorVersion}-config",
+        createSymlink(   target: "python#{versionFamily}-config",
                     path:   "#{stagedPath}usr/lib/python/#{version}/bin/python-config",
                     type:   :symbolicLinkByOverwrite)
 
-        createSymlink(   target: "python#{majorVersion}.#{minorVersion}-config",
+        createSymlink(   target: "python#{versionFamily}-config",
                     path:   "#{stagedPath}usr/lib/python/#{version}/bin/python#{majorVersion}-config",
                     type:   :symbolicLinkByOverwrite)
 
         declareDefaultSymlink( path:   "/usr/bin/python",
-                               target: "../lib/python/#{version}/bin/python#{majorVersion}.#{minorVersion}")
+                               target: "../lib/python/#{version}/bin/python#{versionFamily}")
 
         declareDefaultSymlink( path:          "/usr/bin/python#{majorVersion}",
-                               target:        "../lib/python/#{version}/bin/python#{majorVersion}.#{minorVersion}",
+                               target:        "../lib/python/#{version}/bin/python#{versionFamily}",
                                versionSeries: majorVersion)
 
-        declareDefaultSymlink( path:          "/usr/bin/python#{majorVersion}.#{minorVersion}",
-                               target:        "../lib/python/#{version}/bin/python#{majorVersion}.#{minorVersion}",
-                               versionSeries: "#{majorVersion}.#{minorVersion}")
+        declareDefaultSymlink( path:          "/usr/bin/python#{versionFamily}",
+                               target:        "../lib/python/#{version}/bin/python#{versionFamily}",
+                               versionSeries: "#{versionFamily}")
 
         declareDefaultSymlink( path:   "/usr/lib/python/default-lib",
                                target: "#{version}/lib")
