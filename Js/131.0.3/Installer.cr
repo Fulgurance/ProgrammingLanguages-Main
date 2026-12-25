@@ -6,7 +6,7 @@ class Target < ISM::Software
         super
 
     end
-    
+
     def configure
         super
 
@@ -20,23 +20,18 @@ class Target < ISM::Software
                                  --enable-readline",
                      path: buildPath)
     end
-    
+
     def build
         super
 
         runMakeCommand(path: buildPath)
     end
-    
+
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
                     path:       buildPath)
-    end
-
-    def install
-        super
-
     end
 
 end
