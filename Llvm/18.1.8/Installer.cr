@@ -5,12 +5,12 @@ class Target < ISM::Software
         super
 
         if option(name: "Clang")
-            moveFile(   path: "#{workPath}/Clang",
+            moveFile(   path: "#{workspacePath}/Clang",
                         newPath: "#{sourcePath}/tools/clang")
         end
 
         if option(name: "Compiler-Rt")
-            moveFile(   path: "#{workPath}/Compiler-Rt",
+            moveFile(   path: "#{workspacePath}/Compiler-Rt",
                         newPath: "#{sourcePath}/projects/compiler-rt")
         end
     end
@@ -19,7 +19,7 @@ class Target < ISM::Software
         super
 
         runCmakeCommand(arguments:      "-DCMAKE_INSTALL_PREFIX=/usr/lib/llvm/18        \
-                                        -DLLVM_HOST_TRIPLE=#{systemTarget} \
+                                        -DLLVM_HOST_TRIPLE=#{triplet} \
                                         -DLLVM_ENABLE_FFI=ON                            \
                                         -DCMAKE_BUILD_TYPE=Release                      \
                                         -DLLVM_BUILD_LLVM_DYLIB=ON                      \

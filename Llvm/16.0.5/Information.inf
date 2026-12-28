@@ -8,8 +8,11 @@ DESCRIPTION
     Generates and optimises machine code through a modular compiler infrastructure.
 WEBSITE
     https://github.com/llvm/llvm-project
-DEPENDENCIES
+BUILDDEPENDENCIES
     @ProgrammingTools-Main:Cmake>=3.27.2
+    @ProgrammingTools-Main:Binutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Ninja
 OPTIONS
     name: Clang
     description: Enable clang support

@@ -12,10 +12,21 @@ DEPENDENCIES
     @BaseLibraries-Main:Icu>=73.2.0
     @ProgrammingLanguages-Main:Rust>=1.71.1
     @Utilities-Main:Which>=2.21
+BUILDDEPENDENCIES
+    @BaseLibraries-Main:Icu>=73.2.0
+    @ProgrammingLanguages-Main:Rust>=1.71.1
+    @Utilities-Main:Which>=2.21
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Llvm
     description: Enable llvm support
     dependencies:
+        @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
+    buildDependencies:
         @ProgrammingLanguages-Main:Llvm>=16.0.5(Clang)
 ALLOWEDLOCALTOOLS
     name: Configure

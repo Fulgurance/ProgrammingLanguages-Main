@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         runMakeCommand( path:           buildPath,
-                    environment:    {   "CRYSTAL" => "#{workPath}/Crystal-Compiler-#{version}/bin/crystal"})
+                    environment:    {   "CRYSTAL" => "#{workspacePath}/Crystal-Compiler-#{version}/bin/crystal"})
     end
 
     def prepareInstallation

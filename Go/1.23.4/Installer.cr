@@ -15,7 +15,7 @@ class Target < ISM::Software
                                     "GOAMD64" => "v1",
                                     "GOROOT_FINAL" => "/usr/lib/go",
                                     "GOTOOLCHAIN" => "local",
-                                    "GOROOT_BOOTSTRAP" => "#{workPath}/Go-Compiler-#{version}"})
+                                    "GOROOT_BOOTSTRAP" => "#{workspacePath}/Go-Compiler-#{version}"})
     end
     
     def prepareInstallation

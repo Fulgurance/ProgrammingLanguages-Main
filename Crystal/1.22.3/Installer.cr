@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         runMakeCommand( path:           buildPath,
-                    environment:    {   "CRYSTAL" => "#{workPath}/Crystal-Compiler-#{version}/bin/crystal"})
+                    environment:    {   "CRYSTAL" => "#{workspacePath}/Crystal-Compiler-#{version}/bin/crystal"})
     end
     
     def prepareInstallation
@@ -12,7 +12,7 @@ class Target < ISM::Software
 
         runMakeCommand( arguments:  "PREFIX=/usr DESTDIR=#{stagedPath} install_compiler install_completions",
                     path:       buildPath,
-                    environment:    {   "CRYSTAL" => "#{workPath}/Crystal-Compiler-#{version}/bin/crystal"})
+                    environment:    {   "CRYSTAL" => "#{workspacePath}/Crystal-Compiler-#{version}/bin/crystal"})
     end
 
 end

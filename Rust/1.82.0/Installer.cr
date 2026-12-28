@@ -3,10 +3,7 @@ class Target < ISM::Software
     def prepare
         super
 
-        architecture = systemTargetArchitecture
-        os = systemTargetOs
-        abi = systemTargetAbi
-        target = "#{architecture}-unknown-#{os}-#{abi}"
+        target = "#{architecture}-unknown-#{operatingSystem}-#{abi}"
 
         configData = <<-CODE
         change-id = 129295
