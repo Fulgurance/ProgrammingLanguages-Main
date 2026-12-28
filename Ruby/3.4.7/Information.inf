@@ -12,10 +12,15 @@ DEPENDENCIES
     @BaseLibraries-Main:Libyaml>=0.2.5
 BUILDDEPENDENCIES
     @BaseLibraries-Main:Libyaml>=0.2.5
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 PROVIDEDENVIRONMENT
     name: RUBY

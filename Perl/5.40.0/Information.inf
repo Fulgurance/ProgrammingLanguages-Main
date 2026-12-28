@@ -10,25 +10,43 @@ WEBSITE
     https://www.perl.org/
 DEPENDENCIES
     @SecurityLibraries-Main:Libxcrypt>=4.4.36
+
     @Shells-Main:Bash>=5.2.37
+
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     Component:C-Library
+
     @Utilities-Main:Grep>=3.11
+
     @Utilities-Main:Sed>=4.9
+
     @BaseLibraries-Main:Gdbm>=1.23.0
+
     @BaseLibraries-Main:Zlib>=1.2.13
 BUILDDEPENDENCIES
     @SecurityLibraries-Main:Libxcrypt>=4.4.36
+
     @Shells-Main:Bash>=5.2.37
+
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     Component:C-Library
+
     @Utilities-Main:Grep>=3.11
+
     @Utilities-Main:Sed>=4.9
+
     @BaseLibraries-Main:Gdbm>=1.23.0
+
     @BaseLibraries-Main:Zlib>=1.2.13
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -55,6 +73,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: -des -Dprefix=/usr -Dvendorprefix=/usr -Duseshrplib -Dprivlib=/usr/lib/perl${majorVersion}/${version}/core_perl -Darchlib=/usr/lib/perl${majorVersion}/${version}/core_perl -Dsitelib=/usr/lib/perl${majorVersion}/${version}/site_perl -Dsitearch=/usr/lib/perl${majorVersion}/${version}/site_perl -Dvendorlib=/usr/lib/perl${majorVersion}/${version}/vendor_perl -Dvendorarch=/usr/lib/perl${majorVersion}/${version}/vendor_perl -Dman1dir=/usr/share/man/man1 -Dman3dir=/usr/share/man/man3 -Duseithreads
     phases: Configure
+
     tool: Configure
     sequence: -des -Dprefix=/usr -Dvendorprefix=/usr -Dprivlib=/usr/lib/perl${majorVersion}/${version}/core_perl -Darchlib=/usr/lib/perl${majorVersion}/${version}/core_perl -Dsitelib=/usr/lib/perl${majorVersion}/${version}/site_perl -Dsitearch=/usr/lib/perl${majorVersion}/${version}/site_perl -Dvendorlib=/usr/lib/perl${majorVersion}/${version}/vendor_perl -Dvendorarch=/usr/lib/perl${majorVersion}/${version}/vendor_perl -Dman1dir=/usr/share/man/man1 -Dman3dir=/usr/share/man/man3 -Dpager="/usr/bin/less -isR" -Duseshrplib -Duseithreads -Dusethreads
     phases: Configure

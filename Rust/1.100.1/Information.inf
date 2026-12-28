@@ -10,31 +10,44 @@ WEBSITE
     https://github.com/rust-lang/rust
 DEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
+
     @NetworkingLibraries-Main:Curl>=8.2.1
+
     @ProgrammingTools-Main:Cmake>=3.27.2
+
     @ProgrammingLanguages-Main:Llvm>=21.0.0
+
     @NetworkingLibraries-Main:Libssh2>=1.11.0
+
     @DatabaseLibraries-Main:Sqlite>=3.42.0
 BUILDDEPENDENCIES
     @ProgrammingLanguages-Main:Python>=3.0.0 ~ <4.0.0
+
     @NetworkingLibraries-Main:Curl>=8.2.1
+
     @ProgrammingTools-Main:Cmake>=3.27.2
+
     @ProgrammingLanguages-Main:Llvm>=21.0.0
+
     @NetworkingLibraries-Main:Libssh2>=1.11.0
+
     @DatabaseLibraries-Main:Sqlite>=3.42.0
 PROVIDEDENVIRONMENT
     name: LIBSSH2_SYS_USE_PKG_CONFIG
     value: 1
     operation: set
     scope: local
+
     name: LIBSQLITE3_SYS_USE_PKG_CONFIG
     value: 1
     operation: set
     scope: local
+
     name: CARGO_NET_OFFLINE
     value: true
     operation: set
     scope: local
+
     name: RUSTC
     value: /usr/bin/rustc
     operation: set
@@ -53,6 +66,7 @@ ALLOWEDARGUMENTS
     tool: Bootstrap
     sequence: dist --stage 2 rustc rust-std cargo
     phases: Build
+
     tool: Bootstrap
     sequence: install --stage 2 compiler/rustc library/std cargo
     phases: PrepareInstallation
