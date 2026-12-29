@@ -10,11 +10,8 @@ WEBSITE
     https://github.com/llvm/llvm-project
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Cmake>=3.27.2
-
     @ProgrammingTools-Main:Binutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Ninja
 OPTIONS
     name: Clang
@@ -39,3 +36,11 @@ PROVIDEDENVIRONMENT
     name: CMAKE_PROGRAM_PATH
     value: /usr/lib/llvm/${majorVersion}/bin
     operation: prepend
+ADDITIONALSOURCES
+    file: Clang-16.0.5.tar.xz
+    extract: true
+    option: Clang
+
+    file: Compiler-Rt-16.0.5.tar.xz
+    extract: true
+    option: Compiler-Rt

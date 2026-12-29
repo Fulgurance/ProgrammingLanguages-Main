@@ -1,30 +1,24 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        @buildDirectoryNames["MainBuild"] = "src"
-        super
-    end
-    
     def build
         super
 
         runLocalTool(name: "Make",
-                     path: buildPath,
+                     path: "#{inSourceBuildPath}/src",
                      environment: {   "GOARCH" => "amd64",
                                     "GOAMD64" => "v1",
                                     "GOROOT_FINAL" => "/usr/lib/go",
                                     "GOTOOLCHAIN" => "local",
-                                    "GOROOT_BOOTSTRAP" => "#{workspacePath}/Go-Compiler-#{version}"})
+                                    "GOROOT_BOOTSTRAP" => additionalSource(file: "Go-Compiler-1.25.4.tar.xz")})
     end
     
     def prepareInstallation
         super
 
-        moveFile(   path:       "#{sourcePath}/bin",
+        moveFile(   path:       "#{inSourceBuildPath}/bin",
                     newPath:    "#{stagedPath}/bin")
 
-        moveFile(   path:       "#{sourcePath}/lib",
+        moveFile(   path:       "#{inSourceBuildPath}/lib",
                     newPath:    "#{stagedPath}/lib")
     end
 

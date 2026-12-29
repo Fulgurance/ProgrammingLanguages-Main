@@ -1,12 +1,5 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        @buildDirectoryNames["MainBuild"] = "obj"
-        super
-
-    end
-
     def configure
         super
 

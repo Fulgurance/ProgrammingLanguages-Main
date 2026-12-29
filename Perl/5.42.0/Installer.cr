@@ -18,7 +18,7 @@ class Target < ISM::Software
                                 -Dman1dir=/usr/share/man/man1                                       \
                                 -Dman3dir=/usr/share/man/man3                                       \
                                 -Duseithreads",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "-des                                                               \
@@ -36,7 +36,7 @@ class Target < ISM::Software
                                     -Duseshrplib                                                        \
                                     -Duseithreads                                                       \
                                     -Dusethreads",
-                         path: buildPath,
+                         path: inSourceBuildPath,
                          environment: {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
     end
@@ -45,9 +45,9 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runMakeCommand(path: buildPath)
+            runMakeCommand(path: inSourceBuildPath)
         else
-            runMakeCommand( path:           buildPath,
+            runMakeCommand( path:           inSourceBuildPath,
                         environment:    {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
     end
@@ -57,10 +57,10 @@ class Target < ISM::Software
 
         if option(name: "Pass1")
             runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                        path:       buildPath)
+                        path:       inSourceBuildPath)
         else
             runMakeCommand( arguments:      "DESTDIR=#{stagedPath} install",
-                        path:           buildPath,
+                        path:           inSourceBuildPath,
                         environment:    {"BUILD_ZLIB" => "False","BUILD_BZIP2" => "0"})
         end
     end

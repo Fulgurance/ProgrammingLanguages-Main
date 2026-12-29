@@ -25,14 +25,14 @@ class Target < ISM::Software
         Libs: -L${libdir} -llua -lm -ldl
         Cflags: -I${includedir}
         CODE
-        writeFile(path: "#{buildPath}/lua.pc",data: luaData)
+        writeFile(path: "#{sourcePath}/lua.pc",data: luaData)
     end
     
     def build
         super
 
         runMakeCommand( arguments: "linux",
-                    path: buildPath)
+                    path: inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -44,11 +44,11 @@ class Target < ISM::Software
                                 INSTALL_MAN=#{stagedPath}/usr/share/man/man1 \
                                 TO_LIB=\"liblua.so liblua.so.5.4 liblua.so.5.4.8\" \
                                 install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}/usr/lib/pkgconfig")
 
-        copyFile(   path: "#{buildPath}/lua.pc",
+        copyFile(   path: "#{inSourceBuildPath}/lua.pc",
                     targetPath: "#{stagedPath}/usr/lib/pkgconfig/lua.pc")
     end
 

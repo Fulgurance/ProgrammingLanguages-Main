@@ -10,25 +10,16 @@ WEBSITE
     https://spidermonkey.dev
 DEPENDENCIES
     @BaseLibraries-Main:Icu>=73.2.0
-
     @ProgrammingLanguages-Main:Rust>=1.71.1
-
     @Utilities-Main:Which>=2.21
 BUILDDEPENDENCIES
     @BaseLibraries-Main:Icu>=73.2.0
-
     @ProgrammingLanguages-Main:Rust>=1.71.1
-
     @Utilities-Main:Which>=2.21
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Llvm

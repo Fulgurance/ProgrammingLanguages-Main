@@ -39,7 +39,7 @@ class Target < ISM::Software
         crt-static = false
         llvm-config = "#{get(variable: "LLVM_CONFIG")}"
         CODE
-        writeFile(path: "#{buildPath}/config.toml",data: configData)
+        writeFile(path: "#{sourcePath}/config.toml",data: configData)
     end
 
     def build
@@ -47,7 +47,7 @@ class Target < ISM::Software
 
         runLocalTool(name: "Bootstrap",
                      arguments: "dist --stage 2 rustc rust-std cargo",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def prepareInstallation
@@ -55,7 +55,7 @@ class Target < ISM::Software
 
         runLocalTool(name: "Bootstrap",
                      arguments: "install --stage 2 compiler/rustc library/std cargo",
-                     path: buildPath,
+                     path: inSourceBuildPath,
                      environment: {"DESTDIR" => stagedPath})
 
         deleteMatchingFiles( path:       "#{stagedPath}",

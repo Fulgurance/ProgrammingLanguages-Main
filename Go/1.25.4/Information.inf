@@ -18,3 +18,6 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: src/make.bash
     phases: Build
+ADDITIONALSOURCES
+    file: Go-Compiler-1.25.4.tar.xz
+    extract: true

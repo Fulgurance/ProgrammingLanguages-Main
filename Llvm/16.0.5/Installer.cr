@@ -1,16 +1,15 @@
 class Target < ISM::Software
     
     def prepare
-        @buildDirectory = true
         super
 
         if option(name: "Clang")
-            moveFile(   path: "#{workspacePath}/Clang",
+            moveFile(   path: additionalSource(file: "Clang-16.0.5.tar.xz"),
                         newPath: "#{sourcePath}/tools/clang")
         end
 
         if option(name: "Compiler-Rt")
-            moveFile(   path: "#{workspacePath}/Compiler-Rt",
+            moveFile(   path: additionalSource(file: "Compiler-Rt-16.0.5.tar.xz"),
                         newPath: "#{sourcePath}/projects/compiler-rt")
         end
     end
@@ -29,7 +28,7 @@ class Target < ISM::Software
                                         -DLLVM_BINUTILS_INCDIR=/usr/include             \
                                         -DLLVM_INCLUDE_BENCHMARKS=OFF                   \
                                         -DCLANG_DEFAULT_PIE_ON_LINUX=ON                 \
-                                        -Wno-dev -G Ninja ..",
+                                        -Wno-dev -G Ninja #{sourcePath}",
                         path:           buildPath,
                         environment:    {"CC" => "gcc","CXX" => "g++"})
     end

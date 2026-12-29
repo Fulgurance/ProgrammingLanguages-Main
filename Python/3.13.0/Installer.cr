@@ -12,7 +12,7 @@ class Target < ISM::Software
                                      --libdir=/usr/lib/python/#{version}/lib \
                                      --enable-shared \
                                      --without-ensurepip",
-                         path: buildPath,
+                         path: inSourceBuildPath,
                          environment: {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
         else
             runLocalTool(name: "Configure",
@@ -22,7 +22,7 @@ class Target < ISM::Software
                                      --without-ensurepip \
                                      --with-system-expat \
                                      #{usingGlibc ? "--enable-optimizations" : ""}",
-                         path: buildPath,
+                         path: inSourceBuildPath,
                          environment: {"LDFLAGS" => "#{linkerFlags} -Wl,-rpath,/usr/lib/python/#{version}/lib"})
         end
     end
@@ -30,14 +30,14 @@ class Target < ISM::Software
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} altinstall",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createSymlink(   target: "python#{versionFamily}",
                     path:   "#{stagedPath}usr/lib/python/#{version}/bin/python",
