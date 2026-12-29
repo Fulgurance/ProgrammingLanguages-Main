@@ -51,7 +51,7 @@ ALLOWEDLOCALTOOLS
     interpreter: Python
     location: Source
     path: x.py
-    phases: Build PrepareInstallation
+    phases: Build, PrepareInstallation
 ALLOWEDARGUMENTS
     tool: Bootstrap
     sequence: dist --stage 2 rustc rust-std cargo
