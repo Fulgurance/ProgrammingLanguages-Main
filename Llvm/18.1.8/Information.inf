@@ -44,3 +44,5 @@ ADDITIONALSOURCES
     file: Compiler-Rt-18.1.8.tar.xz
     extract: true
     option: Compiler-Rt
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd

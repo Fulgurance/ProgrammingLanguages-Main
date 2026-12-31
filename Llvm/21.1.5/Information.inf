@@ -44,3 +44,5 @@ ADDITIONALSOURCES
     file: Compiler-Rt-21.1.5.tar.xz
     extract: true
     option: Compiler-Rt
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd

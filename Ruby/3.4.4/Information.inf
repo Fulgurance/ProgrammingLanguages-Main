@@ -31,3 +31,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --disable-rpath --enable-shared --without-valgrind --without-baseruby ac_cv_func_qsort_r=no --disable-install-doc --disable-install-rdoc --disable-install-capi
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
